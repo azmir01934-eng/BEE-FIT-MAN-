@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="BEE FIT MAN — fitness, mindset and daily progress tracker">
+<link rel="manifest" href="manifest.json">
+<title>BEE FIT MAN!!!</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--text:#f5f5f5;--muted:#9b9b9b;--red:#e53935;--line:#2b2b2b;--green:#4caf50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
+header{padding:22px 18px 14px;background:linear-gradient(140deg,#1b1b1b,#090909);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1.2px;font-size:22px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+main{max-width:760px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:8px 0 4px}h2{font-size:17px;margin:0 0 12px}p{color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+.stat{font-size:25px;font-weight:800;margin-top:5px}.muted{color:var(--muted);font-size:12px}.red{color:var(--red)}
+button,.btn{background:var(--red);border:0;border-radius:10px;color:white;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.45}
+input,textarea,select{width:100%;background:#101010;color:white;border:1px solid #383838;border-radius:9px;padding:11px;margin:6px 0 12px;font:inherit}
+label{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task input{width:19px;margin:0;accent-color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:var(--muted);padding:8px 5px;font-size:11px;flex:1;border-radius:8px}nav button.active{color:white;background:#262626}
+nav b{display:block;font-size:18px;margin-bottom:2px}
+.progress{height:9px;background:#333;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--red);width:0}
+.small{font-size:12px}.notice{border-left:3px solid var(--red);padding:10px;background:#191313;border-radius:7px;color:#ddd;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#666;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">BEE FIT <span>MAN!!!</span></div><div class="tag">DISCIPLINE • FITNESS • MINDSET</div></header>
+<main>
+<section id="home" class="page active">
+<h1>Welcome back.</h1><p>Build consistency. Track your effort. Progress one day at a time.</p>
+<div class="grid">
+ <div class="card"><div class="muted">TODAY'S TASKS</div><div class="stat" id="taskStat">0/0</div></div>
+ <div class="card"><div class="muted">WORKOUT LOGS</div><div class="stat" id="workoutStat">0</div></div>
+ <div class="card"><div class="muted">ACTIVE DAYS</div><div class="stat" id="activeStat">0</div></div>
+ <div class="card"><div class="muted">ACHIEVEMENTS</div><div class="stat" id="badgeStat">0</div></div>
+</div>
+<div class="card"><h2>Today's focus</h2><div id="focusText">Choose one useful action and complete it with care.</div><div class="progress"><i id="dayProgress"></i></div><div class="muted" id="progressText">0% completed</div></div>
+<div class="card"><h2>Quick actions</h2><div class="row"><button onclick="showPage('workout')">Log workout</button><button class="secondary" onclick="showPage('routine')">Daily routine</button></div></div>
+<div class="notice">Training note: start at a manageable level, warm up, rest when needed, and stop if you feel unwell or dizzy. Consistency matters more than extreme sessions.</div>
+</section>
+
+<section id="workout" class="page">
+<h1>Workout tracker</h1><p>Record what you actually completed. Increase gradually and keep recovery days.</p>
+<div class="card">
+<label>Workout / activity</label><input id="activity" placeholder="e.g. Full-body strength, walking">
+<div class="row"><div><label>Duration (minutes)</label><input id="duration" type="number" min="0" placeholder="30"></div><div><label>Notes</label><input id="workNote" placeholder="How did it feel?"></div></div>
+<button onclick="addWorkout()">Save workout</button>
+</div>
+<div class="card"><h2>Activity history</h2><div id="workoutList" class="muted">No workouts recorded yet.</div></div>
+<div class="card"><h2>Walking / running GPS</h2><p class="small">GPS works while this page stays open and your browser has location permission. It may stop if the phone locks or the browser is closed.</p>
+<div class="grid"><div><div class="muted">DISTANCE</div><div class="stat" id="distance">0.00 km</div></div><div><div class="muted">TIME</div><div class="stat" id="gpsTime">00:00</div></div></div>
+<div class="row"><button id="gpsStart" onclick="startGPS()">Start tracking</button><button class="secondary" onclick="stopGPS()">Stop</button></div><div id="gpsStatus" class="muted">Waiting to start.</div>
+</div>
+</section>
+
+<section id="routine" class="page">
+<h1>Daily routine</h1><p>Add simple tasks and check them off as you complete them.</p>
+<div class="card"><label>New task</label><div class="row"><input id="newTask" placeholder="e.g. Study for 30 minutes"><button onclick="addTask()">Add</button></div><div id="taskList"></div></div>
+<div class="card"><button class="secondary" onclick="resetTasks()">Reset today's checklist</button></div>
+</section>
+
+<section id="mindset" class="page">
+<h1>Mindset</h1><p>Short reflections to build focus, patience and self-discipline.</p>
+<div class="card"><h2>Daily principle</h2><div class="stat red" style="font-size:19px">Discipline over motivation.</div><p>Choose the next useful action. Do it safely, then review what you learned.</p></div>
+<div class="card"><label>Today's reflection</label><textarea id="reflection" rows="5" placeholder="What went well? What can I improve tomorrow?"></textarea><button onclick="saveReflection()">Save reflection</button><p id="reflectionStatus" class="small"></p></div>
+</section>
+
+<section id="progress" class="page">
+<h1>Progress</h1><p>Your progress is based on entries saved on this device.</p>
+<div class="card"><h2>Weekly activity</h2><div id="weeklySummary">No activity recorded yet.</div></div>
+<div class="card"><h2>Achievements</h2><div id="achievements">Complete your first task or save a workout to earn your first achievement.</div></div>
+</section>
+
+<section id="backup" class="page">
+<h1>Security & backup</h1><p>Your data is stored locally in this browser on this device.</p>
+<div class="card"><h2>Manual backup</h2><p class="small">Export a backup file regularly. Keep it somewhere safe. Importing a backup replaces the current app data.</p><button onclick="exportBackup()">Export backup</button><label style="display:block;margin-top:16px">Restore from backup file</label><input id="backupFile" type="file" accept="application/json"><button class="secondary" onclick="importBackup()">Import backup</button></div>
+<div class="notice">This starter version does not sync to cloud automatically. Do not store passwords or highly sensitive information here.</div>
+</section>
+<footer>BEE FIT MAN!!! • Build your own consistency</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+<button data-page="workout" onclick="showPage('workout')"><b>◈</b>Workout</button>
+<button data-page="routine" onclick="showPage('routine')"><b>✓</b>Routine</button>
+<button data-page="mindset" onclick="showPage('mindset')"><b>◎</b>Mindset</button>
+<button data-page="progress" onclick="showPage('progress')"><b>▥</b>Progress</button>
+<button data-page="backup" onclick="showPage('backup')"><b>⚙</b>Backup</button>
+</nav>
+<script>
+const KEY='beefitman_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let data={tasks:[{id:1,text:'Drink water',done:false},{id:2,text:'Complete planned movement',done:false},{id:3,text:'Study or learn something',done:false}],workouts:[],reflection:'',daily:{}};
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)data={...data,...saved}}catch(e){};if(!data.daily[today()])data.daily[today()]={};}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));}
+function render(){
+ const done=data.tasks.filter(t=>t.done).length,total=data.tasks.length;
+ document.getElementById('taskStat').textContent=done+'/'+total;
+ document.getElementById('workoutStat').textContent=data.workouts.length;
+ document.getElementById('activeStat').textContent=new Set(data.workouts.map(w=>w.date)).size;
+ document.getElementById('badgeStat').textContent=badgeCount();
+ document.getElementById('dayProgress').style.width=(total?done/total*100:0)+'%';
+ document.getElementById('progressText').textContent=(total?Math.round(done/total*100):0)+'% completed';
+ document.getElementById('taskList').innerHTML=data.tasks.map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id},this.checked)"><span style="flex:1">${esc(t.text)}</span><button class="secondary" onclick="deleteTask(${t.id})">×</button></div>`).join('')||'<p>No tasks yet.</p>';
+ document.getElementById('workoutList').innerHTML=data.workouts.slice().reverse().map(w=>`<div class="task"><span style="flex:1"><b>${esc(w.name)}</b><br><span class="muted">${w.date} • ${w.duration||0} min ${w.note?'• '+esc(w.note):''}</span></span></div>`).join('')||'No workouts recorded yet.';
+ document.getElementById('reflection').value=data.reflection||'';
+ document.getElementById('weeklySummary').textContent=data.workouts.filter(w=>Date.now()-new Date(w.date).getTime()<7*86400000).length+' workout/activity entries in the last 7 days.';
+ const badges=[];if(done>=1||data.workouts.length)badges.push('First Step — first task or workout saved');if(data.workouts.length>=5)badges.push('Consistency Starter — 5 activity logs');if(done===total&&total>0)badges.push('Daily Finisher — all tasks checked');
+ document.getElementById('achievements').innerHTML=badges.length?badges.map(x=>'🏅 '+x).join('<br>'):'Complete your first task or save a workout to earn your first achievement.';
+}
+function badgeCount(){return (data.workouts.length?1:0)+(data.workouts.length>=5?1:0)+(data.tasks.length>0&&data.tasks.every(t=>t.done)?1:0)}
+function addTask(){const v=document.getElementById('newTask').value.trim();if(!v)return;data.tasks.push({id:Date.now(),text:v,done:false});document.getElementById('newTask').value='';save()}
+function toggleTask(id,done){data.tasks=data.tasks.map(t=>t.id===id?{...t,done}:t);save()}
+function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save()}
+function resetTasks(){data.tasks=data.tasks.map(t=>({...t,done:false}));save()}
+function addWorkout(){const name=document.getElementById('activity').value.trim();if(!name){alert('Enter an activity name first.');return}data.workouts.push({name,duration:Number(document.getElementById('duration').value)||0,note:document.getElementById('workNote').value.trim(),date:today()});document.getElementById('activity').value='';document.getElementById('duration').value='';document.getElementById('workNote').value='';save()}
+function saveReflection(){data.reflection=document.getElementById('reflection').value;save();document.getElementById('reflectionStatus').textContent='Saved on this device.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bee-fit-man-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importBackup(){const f=document.getElementById('backupFile').files[0];if(!f)return alert('Choose a backup file.');const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.workouts))throw Error();if(!confirm('This replaces current app data. Continue?'))return;data=d;save();alert('Backup restored.')}catch(e){alert('This backup file is not valid.')}};r.readAsText(f)}
+let watchId=null,lastPoint=null,meters=0,startAt=0,tick=null;
+function startGPS(){if(!navigator.geolocation){document.getElementById('gpsStatus').textContent='GPS is not supported by this browser.';return}if(watchId!==null)return;meters=0;lastPoint=null;startAt=Date.now();watchId=navigator.geolocation.watchPosition(pos=>{const p={lat:pos.coords.latitude,lon:pos.coords.longitude};if(lastPoint){const rad=x=>x*Math.PI/180;const dlat=rad(p.lat-lastPoint.lat),dlon=rad(p.lon-lastPoint.lon);const a=Math.sin(dlat/2)**2+Math.cos(rad(lastPoint.lat))*Math.cos(rad(p.lat))*Math.sin(dlon/2)**2;meters+=6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))}lastPoint=p;document.getElementById('distance').textContent=(meters/1000).toFixed(2)+' km';document.getElementById('gpsStatus').textContent='GPS tracking active.'},{error=>document.getElementById('gpsStatus').textContent='Location error: '+error.message,{enableHighAccuracy:true,maximumAge:3000,timeout:15000});tick=setInterval(()=>{const s=Math.floor((Date.now()-startAt)/1000);document.getElementById('gpsTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);document.getElementById('gpsStatus').textContent='Requesting location permission…'}
+function stopGPS(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;lastPoint=null;if(tick)clearInterval(tick);tick=null;document.getElementById('gpsStatus').textContent='Tracking stopped. Distance: '+(meters/1000).toFixed(2)+' km. Save this as an activity if needed.'}
+load();render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
