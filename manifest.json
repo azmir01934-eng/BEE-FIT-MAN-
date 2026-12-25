@@ -2,8 +2,9 @@
   "name": "BEE FIT MAN!!!",
   "short_name": "BEE FIT MAN",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#101010",
-  "description": "Fitness, mindset and daily progress tracker"
+  "background_color": "#080909",
+  "theme_color": "#090909",
+  "description": "Discipline, fitness, mindset and daily progress tracker."
 }
