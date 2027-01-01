@@ -1,3 +1,4 @@
+
 {
   "name": "BEE FIT MAN!!!",
   "short_name": "BEE FIT MAN",
@@ -6,11 +7,5 @@
   "display": "standalone",
   "background_color": "#080909",
   "theme_color": "#090909",
-  "description": "Discipline, fitness, mindset and daily progress tracker."
-}"icons": [
-  {
-    "src": "icon-512.png",
-    "sizes": "512x512",
-    "type": "image/png"
-  }
-]
+  "description": "Discipline, Fitness, Mindset and Progress Tracker."
+}
